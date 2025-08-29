@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   Wrench,
   ArrowRight,
+  Droplets,
 } from 'lucide-react';
 import {
   Card,
@@ -20,8 +21,8 @@ import { PageHeader } from '@/components/page-header';
 const features = [
   {
     icon: ShieldCheck,
-    title: 'VIN Checker',
-    description: 'Verify if your vehicle is compatible with E20 fuel by entering your VIN.',
+    title: 'Compatibility',
+    description: 'Check if your vehicle is E20 compatible using our VIN checker or AI assistant.',
     href: '/vin-checker',
   },
   {
@@ -35,6 +36,12 @@ const features = [
     title: 'Service Logger',
     description: 'Keep a detailed record of your vehicle services for warranty purposes.',
     href: '/service-logger',
+  },
+  {
+    icon: Droplets,
+    title: 'Fuel Logger',
+    description: 'Log your fuel fill-ups to track consumption and fuel type usage.',
+    href: '/fuel-logger',
   },
   {
     icon: FileText,

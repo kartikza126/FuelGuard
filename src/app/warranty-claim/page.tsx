@@ -1,69 +1,75 @@
 "use client";
 
-import { useFormState } from "react-dom";
-import { z } from "zod";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { useState, useTransition } from "react";
 import { assessWarrantyClaimMerit, AssessWarrantyClaimMeritOutput } from "@/ai/flows/assess-warranty-claim-merit";
 
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Loader2, Wand2, FileText } from "lucide-react";
+import { Loader2, Wand2, FileText, Wrench, Droplets } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import type { ServiceLog, FuelLog } from "@/lib/types";
+import { format } from "date-fns";
 
-const schema = z.object({
-  serviceLogs: z.string().min(1, "Service logs are required."),
-  fuelLogs: z.string().min(1, "Fuel logs are required."),
-});
+// Mock data, in a real app this would come from a database or global state
+const mockServiceLogs: ServiceLog[] = [
+    { id: 's1', date: new Date(2023, 10, 15), service: 'General Service & Oil Change', cost: 2500, notes: 'Synthetic oil used. Checked all fluid levels.'},
+    { id: 's2', date: new Date(2024, 1, 20), service: 'Tire Puncture Repair', cost: 200, notes: 'Front left tire repaired.'},
+    { id: 's3', date: new Date(2024, 5, 1), service: 'Fuel system inspection', cost: 1500, notes: 'Found signs of corrosion in fuel lines. Suspected E20 fuel damage.'},
+];
 
-type FormData = z.infer<typeof schema>;
+const mockFuelLogs: FuelLog[] = [
+    { id: 'f1', date: new Date(2024, 4, 10), fuelType: 'E20', cost: 1000, liters: 10.5, notes: 'Filled at Indian Oil, Gomti Nagar.'},
+    { id: 'f2', date: new Date(2024, 4, 25), fuelType: 'E20', cost: 1100, liters: 11.2, notes: 'Emergency fill at unknown station.'},
+];
 
-type FormState = {
-  result: AssessWarrantyClaimMeritOutput | null;
-  error: string | null;
-};
-
-async function assessClaimAction(
-  prevState: FormState,
-  formData: FormData
-): Promise<FormState> {
-  try {
-    const validatedData = schema.safeParse(formData);
-    if (!validatedData.success) {
-      return { result: null, error: "Invalid data provided." };
-    }
-
-    const result = await assessWarrantyClaimMerit({
-      serviceLogs: validatedData.data.serviceLogs,
-      fuelLogs: validatedData.data.fuelLogs,
-    });
-
-    return { result, error: null };
-  } catch (e: any) {
-    return { result: null, error: e.message || "An unexpected error occurred." };
-  }
-}
-
-const initialState: FormState = {
-  result: null,
-  error: null,
-};
 
 export default function WarrantyClaimPage() {
-  const [state, formAction] = useFormState(assessClaimAction, initialState);
+  const [isPending, startTransition] = useTransition();
+  const [selectedServiceLogs, setSelectedServiceLogs] = useState<string[]>([]);
+  const [selectedFuelLogs, setSelectedFuelLogs] = useState<string[]>([]);
+  const [result, setResult] = useState<AssessWarrantyClaimMeritOutput | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const form = useForm<FormData>({
-    resolver: zodResolver(schema),
-    defaultValues: {
-      serviceLogs: `[{"date": "2024-05-15", "service": "Engine diagnostic", "notes": "Customer reports rough idling and poor performance."}, {"date": "2024-06-01", "service": "Fuel system inspection", "notes": "Found signs of corrosion in fuel lines. Suspected E20 fuel damage."}]`,
-      fuelLogs: `[{"date": "2024-05-10", "fuelType": "E20", "gallons": 10.5}, {"date": "2024-05-25", "fuelType": "E20", "gallons": 11.2}]`,
-    },
-  });
+  const handleToggle = (id: string, type: 'service' | 'fuel') => {
+    if (type === 'service') {
+      setSelectedServiceLogs(prev => 
+        prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+      );
+    } else {
+      setSelectedFuelLogs(prev => 
+        prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+      );
+    }
+  };
 
-  const { isSubmitting } = form.formState;
+  const handleSubmit = () => {
+    setError(null);
+    setResult(null);
+
+    const serviceLogsToSubmit = mockServiceLogs.filter(log => selectedServiceLogs.includes(log.id));
+    const fuelLogsToSubmit = mockFuelLogs.filter(log => selectedFuelLogs.includes(log.id));
+    
+    if (serviceLogsToSubmit.length === 0 && fuelLogsToSubmit.length === 0) {
+        setError("Please select at least one service or fuel log to assess.");
+        return;
+    }
+
+    startTransition(async () => {
+      try {
+        const res = await assessWarrantyClaimMerit({
+          serviceLogs: JSON.stringify(serviceLogsToSubmit, null, 2),
+          fuelLogs: JSON.stringify(fuelLogsToSubmit, null, 2),
+        });
+        setResult(res);
+      } catch (e: any) {
+        setError(e.message || "An unexpected error occurred.");
+      }
+    });
+  };
 
   return (
     <>
@@ -71,52 +77,57 @@ export default function WarrantyClaimPage() {
       <main className="flex-1 p-4 sm:p-6 grid gap-6 md:grid-cols-2">
         <Card className="bg-card/80 backdrop-blur-sm">
           <CardHeader>
-            <CardTitle>Assess Your Claim</CardTitle>
+            <CardTitle>Select Logs for Assessment</CardTitle>
             <CardDescription>
-              Provide your service and fuel logs in JSON format. Our AI will analyze them to assess the merit of a warranty claim related to E20 fuel.
+              Choose the relevant service and fuel logs from your history to be analyzed by our AI for your warranty claim.
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <Form {...form}>
-              <form
-                action={() => form.handleSubmit((data) => formAction(data))()}
-                className="space-y-6"
-              >
-                <FormField
-                  control={form.control}
-                  name="serviceLogs"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Service Logs (JSON format)</FormLabel>
-                      <FormControl>
-                        <Textarea {...field} rows={8} placeholder="Paste your service logs here..." />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="fuelLogs"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Fuel Logs (JSON format)</FormLabel>
-                      <FormControl>
-                        <Textarea {...field} rows={8} placeholder="Paste your fuel logs here..." />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button type="submit" disabled={isSubmitting} className="glowing-btn">
-                  {isSubmitting ? (
-                    <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Assessing...</>
-                  ) : (
-                    <><Wand2 className="mr-2 h-4 w-4" /> Assess Claim Merit</>
-                  )}
-                </Button>
-              </form>
-            </Form>
+          <CardContent className="space-y-6">
+            <div>
+              <h3 className="text-lg font-semibold flex items-center mb-4"><Wrench className="mr-2 h-5 w-5 text-primary" /> Service Logs</h3>
+              <div className="space-y-4 max-h-60 overflow-y-auto pr-2">
+                {mockServiceLogs.map(log => (
+                  <div key={log.id} className="flex items-center space-x-3 p-3 rounded-md border bg-muted/20">
+                    <Checkbox id={`service-${log.id}`} onCheckedChange={() => handleToggle(log.id, 'service')} />
+                    <Label htmlFor={`service-${log.id}`} className="flex-1 cursor-pointer">
+                      <div className="flex justify-between items-center">
+                        <span className="font-medium">{log.service}</span>
+                        <span className="text-xs text-muted-foreground">{format(log.date, 'MMM d, yyyy')}</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">{log.notes}</p>
+                    </Label>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            <Separator />
+
+            <div>
+              <h3 className="text-lg font-semibold flex items-center mb-4"><Droplets className="mr-2 h-5 w-5 text-primary" /> Fuel Logs</h3>
+               <div className="space-y-4 max-h-60 overflow-y-auto pr-2">
+                {mockFuelLogs.map(log => (
+                  <div key={log.id} className="flex items-center space-x-3 p-3 rounded-md border bg-muted/20">
+                    <Checkbox id={`fuel-${log.id}`} onCheckedChange={() => handleToggle(log.id, 'fuel')} />
+                    <Label htmlFor={`fuel-${log.id}`} className="flex-1 cursor-pointer">
+                      <div className="flex justify-between items-center">
+                        <span className="font-medium">Filled {log.fuelType}</span>
+                        <span className="text-xs text-muted-foreground">{format(log.date, 'MMM d, yyyy')}</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">{log.notes}</p>
+                    </Label>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <Button onClick={handleSubmit} disabled={isPending} className="glowing-btn w-full">
+              {isPending ? (
+                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Assessing...</>
+              ) : (
+                <><Wand2 className="mr-2 h-4 w-4" /> Assess Claim Merit</>
+              )}
+            </Button>
           </CardContent>
         </Card>
         
@@ -131,26 +142,26 @@ export default function WarrantyClaimPage() {
                 </div>
             </CardHeader>
             <CardContent>
-              {isSubmitting && (
+              {isPending && (
                 <div className="flex flex-col items-center justify-center p-8 text-center">
                   <Loader2 className="h-8 w-8 animate-spin text-primary" />
                   <p className="mt-4 text-muted-foreground">Analyzing your logs... Please wait.</p>
                 </div>
               )}
-              {state.error && (
+              {error && (
                 <Alert variant="destructive">
                   <AlertTitle>Error</AlertTitle>
-                  <AlertDescription>{state.error}</AlertDescription>
+                  <AlertDescription>{error}</AlertDescription>
                 </Alert>
               )}
-              {state.result && (
+              {result && (
                 <div className="prose prose-sm max-w-none dark:prose-invert">
-                  <p>{state.result.claimMerit}</p>
+                  <p>{result.claimMerit}</p>
                 </div>
               )}
-              {!isSubmitting && !state.result && !state.error && (
+              {!isPending && !result && !error && (
                 <div className="text-center text-muted-foreground p-8">
-                  Your assessment will appear here after you submit your logs.
+                  Your assessment will appear here after you select logs and submit for analysis.
                 </div>
               )}
             </CardContent>

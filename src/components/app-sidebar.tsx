@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Wrench,
   User,
+  Droplets,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -26,6 +27,7 @@ const navItems = [
   { href: '/vin-checker', icon: ShieldCheck, label: 'Compatibility' },
   { href: '/fuel-locator', icon: MapPin, label: 'Fuel Locator' },
   { href: '/service-logger', icon: Wrench, label: 'Service Logger' },
+  { href: '/fuel-logger', icon: Droplets, label: 'Fuel Logger' },
   { href: '/warranty-claim', icon: FileText, label: 'Warranty Claim' },
   { href: '/knowledge-center', icon: BookOpen, label: 'Knowledge Center' },
 ];
