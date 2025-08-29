@@ -14,18 +14,9 @@ import { Separator } from "@/components/ui/separator";
 import type { ServiceLog, FuelLog } from "@/lib/types";
 import { format } from "date-fns";
 
-// Mock data, in a real app this would come from a database or global state
-const mockServiceLogs: ServiceLog[] = [
-    { id: 's1', date: new Date(2023, 10, 15), service: 'General Service & Oil Change', cost: 2500, notes: 'Synthetic oil used. Checked all fluid levels.'},
-    { id: 's2', date: new Date(2024, 1, 20), service: 'Tire Puncture Repair', cost: 200, notes: 'Front left tire repaired.'},
-    { id: 's3', date: new Date(2024, 5, 1), service: 'Fuel system inspection', cost: 1500, notes: 'Found signs of corrosion in fuel lines. Suspected E20 fuel damage.'},
-];
-
-const mockFuelLogs: FuelLog[] = [
-    { id: 'f1', date: new Date(2024, 4, 10), fuelType: 'E20', cost: 1000, liters: 10.5, notes: 'Filled at Indian Oil, Gomti Nagar.'},
-    { id: 'f2', date: new Date(2024, 4, 25), fuelType: 'E20', cost: 1100, liters: 11.2, notes: 'Emergency fill at unknown station.'},
-];
-
+// In a real app this would come from a database or global state
+const mockServiceLogs: ServiceLog[] = [];
+const mockFuelLogs: FuelLog[] = [];
 
 export default function WarrantyClaimPage() {
   const [isPending, startTransition] = useTransition();
@@ -86,18 +77,22 @@ export default function WarrantyClaimPage() {
             <div>
               <h3 className="text-lg font-semibold flex items-center mb-4"><Wrench className="mr-2 h-5 w-5 text-primary" /> Service Logs</h3>
               <div className="space-y-4 max-h-60 overflow-y-auto pr-2">
-                {mockServiceLogs.map(log => (
-                  <div key={log.id} className="flex items-center space-x-3 p-3 rounded-md border bg-muted/20">
-                    <Checkbox id={`service-${log.id}`} onCheckedChange={() => handleToggle(log.id, 'service')} />
-                    <Label htmlFor={`service-${log.id}`} className="flex-1 cursor-pointer">
-                      <div className="flex justify-between items-center">
-                        <span className="font-medium">{log.service}</span>
-                        <span className="text-xs text-muted-foreground">{format(log.date, 'MMM d, yyyy')}</span>
-                      </div>
-                      <p className="text-xs text-muted-foreground">{log.notes}</p>
-                    </Label>
-                  </div>
-                ))}
+                {mockServiceLogs.length > 0 ? (
+                  mockServiceLogs.map(log => (
+                    <div key={log.id} className="flex items-center space-x-3 p-3 rounded-md border bg-muted/20">
+                      <Checkbox id={`service-${log.id}`} onCheckedChange={() => handleToggle(log.id, 'service')} />
+                      <Label htmlFor={`service-${log.id}`} className="flex-1 cursor-pointer">
+                        <div className="flex justify-between items-center">
+                          <span className="font-medium">{log.service}</span>
+                          <span className="text-xs text-muted-foreground">{format(log.date, 'MMM d, yyyy')}</span>
+                        </div>
+                        <p className="text-xs text-muted-foreground">{log.notes}</p>
+                      </Label>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-sm text-muted-foreground text-center p-4">No service logs available. Please add some in the Service Logger.</p>
+                )}
               </div>
             </div>
             
@@ -106,22 +101,26 @@ export default function WarrantyClaimPage() {
             <div>
               <h3 className="text-lg font-semibold flex items-center mb-4"><Droplets className="mr-2 h-5 w-5 text-primary" /> Fuel Logs</h3>
                <div className="space-y-4 max-h-60 overflow-y-auto pr-2">
-                {mockFuelLogs.map(log => (
-                  <div key={log.id} className="flex items-center space-x-3 p-3 rounded-md border bg-muted/20">
-                    <Checkbox id={`fuel-${log.id}`} onCheckedChange={() => handleToggle(log.id, 'fuel')} />
-                    <Label htmlFor={`fuel-${log.id}`} className="flex-1 cursor-pointer">
-                      <div className="flex justify-between items-center">
-                        <span className="font-medium">Filled {log.fuelType}</span>
-                        <span className="text-xs text-muted-foreground">{format(log.date, 'MMM d, yyyy')}</span>
-                      </div>
-                      <p className="text-xs text-muted-foreground">{log.notes}</p>
-                    </Label>
-                  </div>
-                ))}
+                {mockFuelLogs.length > 0 ? (
+                  mockFuelLogs.map(log => (
+                    <div key={log.id} className="flex items-center space-x-3 p-3 rounded-md border bg-muted/20">
+                      <Checkbox id={`fuel-${log.id}`} onCheckedChange={() => handleToggle(log.id, 'fuel')} />
+                      <Label htmlFor={`fuel-${log.id}`} className="flex-1 cursor-pointer">
+                        <div className="flex justify-between items-center">
+                          <span className="font-medium">Filled {log.fuelType}</span>
+                          <span className="text-xs text-muted-foreground">{format(log.date, 'MMM d, yyyy')}</span>
+                        </div>
+                        <p className="text-xs text-muted-foreground">{log.notes}</p>
+                      </Label>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-sm text-muted-foreground text-center p-4">No fuel logs available. Please add some in the Fuel Logger.</p>
+                )}
               </div>
             </div>
 
-            <Button onClick={handleSubmit} disabled={isPending} className="glowing-btn w-full">
+            <Button onClick={handleSubmit} disabled={isPending || (mockServiceLogs.length === 0 && mockFuelLogs.length === 0)} className="glowing-btn w-full">
               {isPending ? (
                 <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Assessing...</>
               ) : (
