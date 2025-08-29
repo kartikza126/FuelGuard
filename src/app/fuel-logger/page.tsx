@@ -57,13 +57,8 @@ const LogFormSchema = z.object({
 
 type LogFormValues = z.infer<typeof LogFormSchema>;
 
-const initialLogs: FuelLog[] = [
-    { id: '1', date: new Date(2024, 4, 10), fuelType: 'E20', cost: 1000, liters: 10.5, notes: 'Filled at Indian Oil, Gomti Nagar.'},
-    { id: '2', date: new Date(2024, 4, 25), fuelType: 'E20', cost: 1100, liters: 11.2, notes: 'Emergency fill at unknown station.'},
-];
-
 export default function FuelLoggerPage() {
-  const [logs, setLogs] = useState<FuelLog[]>(initialLogs);
+  const [logs, setLogs] = useState<FuelLog[]>([]);
   const form = useForm<LogFormValues>({
     resolver: zodResolver(LogFormSchema),
   });

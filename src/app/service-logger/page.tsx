@@ -49,13 +49,8 @@ const LogFormSchema = z.object({
 
 type LogFormValues = z.infer<typeof LogFormSchema>;
 
-const initialLogs: ServiceLog[] = [
-    { id: '1', date: new Date(2023, 10, 15), service: 'General Service & Oil Change', cost: 2500, notes: 'Synthetic oil used. Checked all fluid levels.'},
-    { id: '2', date: new Date(2024, 1, 20), service: 'Tire Puncture Repair', cost: 200, notes: 'Front left tire repaired.'},
-];
-
 export default function ServiceLoggerPage() {
-  const [logs, setLogs] = useState<ServiceLog[]>(initialLogs);
+  const [logs, setLogs] = useState<ServiceLog[]>([]);
   const form = useForm<LogFormValues>({
     resolver: zodResolver(LogFormSchema),
   });
