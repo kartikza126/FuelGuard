@@ -20,7 +20,7 @@ import {
 
 const navItems = [
   { href: '/', icon: Gauge, label: 'Dashboard' },
-  { href: '/vin-checker', icon: ShieldCheck, label: 'VIN Checker' },
+  { href: '/vin-checker', icon: ShieldCheck, label: 'Compatibility' },
   { href: '/fuel-locator', icon: MapPin, label: 'Fuel Locator' },
   { href: '/service-logger', icon: Wrench, label: 'Service Logger' },
   { href: '/warranty-claim', icon: FileText, label: 'Warranty Claim' },

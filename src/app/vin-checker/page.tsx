@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { ShieldCheck, ShieldAlert, AlertTriangle } from 'lucide-react';
+import { ShieldCheck, ShieldAlert, AlertTriangle, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -19,6 +19,8 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { PageHeader } from '@/components/page-header';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { AiAssistant } from './ai-assistant';
 
 const VinFormSchema = z.object({
   vin: z.string().length(17, { message: 'VIN must be exactly 17 characters.' }).regex(/^[A-HJ-NPR-Z0-9]+$/i, { message: 'VIN contains invalid characters.' }),
@@ -84,51 +86,76 @@ export default function VinCheckerPage() {
 
   return (
     <>
-      <PageHeader title="VIN Checker" />
+      <PageHeader title="Compatibility Checker" />
       <main className="flex-1 p-4 sm:p-6">
-        <Card className="max-w-2xl mx-auto">
-          <CardHeader>
-            <CardTitle>E20 Fuel Compatibility</CardTitle>
-            <CardDescription>
-              Enter your 17-character Vehicle Identification Number (VIN) to check if your vehicle is likely compatible with E20 fuel.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                <FormField
-                  control={form.control}
-                  name="vin"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Vehicle Identification Number (VIN)</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Enter your VIN" {...field} />
-                      </FormControl>
-                      <FormDescription>
-                        You can find the VIN on your vehicle's dashboard or driver-side doorjamb.
-                      </FormDescription>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button type="submit" disabled={isLoading}>
-                  {isLoading ? 'Checking...' : 'Check Compatibility'}
-                </Button>
-              </form>
-            </Form>
+        <Tabs defaultValue="vin" className="max-w-2xl mx-auto">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="vin">
+              <ShieldCheck className="mr-2 h-4 w-4" /> VIN Checker
+            </TabsTrigger>
+            <TabsTrigger value="ai">
+              <Sparkles className="mr-2 h-4 w-4" /> AI Assistant
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="vin">
+            <Card>
+              <CardHeader>
+                <CardTitle>E20 Fuel Compatibility</CardTitle>
+                <CardDescription>
+                  Enter your 17-character Vehicle Identification Number (VIN) to check if your vehicle is likely compatible with E20 fuel.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <FormField
+                      control={form.control}
+                      name="vin"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Vehicle Identification Number (VIN)</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Enter your VIN" {...field} />
+                          </FormControl>
+                          <FormDescription>
+                            You can find the VIN on your vehicle's dashboard or driver-side doorjamb.
+                          </FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <Button type="submit" disabled={isLoading}>
+                      {isLoading ? 'Checking...' : 'Check Compatibility'}
+                    </Button>
+                  </form>
+                </Form>
 
-            {result && (
-              <Alert variant={alertVariant} className="mt-6">
-                {ResultIcon}
-                <AlertTitle>
-                  {result.status.charAt(0).toUpperCase() + result.status.slice(1)}
-                </AlertTitle>
-                <AlertDescription>{result.message}</AlertDescription>
-              </Alert>
-            )}
-          </CardContent>
-        </Card>
+                {result && (
+                  <Alert variant={alertVariant} className="mt-6">
+                    {ResultIcon}
+                    <AlertTitle>
+                      {result.status.charAt(0).toUpperCase() + result.status.slice(1)}
+                    </AlertTitle>
+                    <AlertDescription>{result.message}</AlertDescription>
+                  </Alert>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+          <TabsContent value="ai">
+            <Card>
+              <CardHeader>
+                <CardTitle>AI Compatibility Assistant</CardTitle>
+                <CardDescription>
+                  Don't have your VIN? Describe your vehicle, and our AI assistant will ask questions to help determine its E20 compatibility.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <AiAssistant />
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </main>
     </>
   );
