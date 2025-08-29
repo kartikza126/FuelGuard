@@ -1,12 +1,6 @@
 import { PageHeader } from '@/components/page-header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import dynamic from 'next/dynamic';
-import { Skeleton } from '@/components/ui/skeleton';
-
-const FuelMap = dynamic(() => import('./fuel-map'), {
-  ssr: false,
-  loading: () => <Skeleton className="h-[500px] w-full" />,
-});
+import { FuelLocatorClient } from './fuel-locator-client';
 
 export default function FuelLocatorPage() {
   return (
@@ -21,9 +15,7 @@ export default function FuelLocatorPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="h-[500px] w-full rounded-lg border overflow-hidden">
-              <FuelMap />
-            </div>
+            <FuelLocatorClient />
           </CardContent>
         </Card>
       </main>
