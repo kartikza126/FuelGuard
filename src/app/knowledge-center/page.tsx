@@ -14,7 +14,7 @@ const faqs = [
   },
   {
     question: "How do I know if my vehicle is E20 compatible?",
-    answer: "The best way to determine compatibility is to consult your vehicle's owner's manual. Manufacturers explicitly state the maximum ethanol percentage your vehicle can safely handle. You can also use our VIN Checker tool for a preliminary assessment or contact your dealership directly. Generally, most vehicles manufactured after 2018 are compliant, but always verify."
+    answer: "The best way to determine compatibility is to consult your vehicle's owner's manual. Manufacturers explicitly state the maximum ethanol percentage your vehicle can safely handle. You can also use our License Plate Checker or AI Assistant for a preliminary assessment, or contact your dealership directly. Generally, most vehicles manufactured after 2018 are compliant, but always verify."
   },
   {
     question: "What should I do if I've accidentally used E20 fuel in a non-compliant vehicle?",

@@ -22,7 +22,7 @@ const features = [
   {
     icon: ShieldCheck,
     title: 'Compatibility',
-    description: 'Check if your vehicle is E20 compatible using our VIN checker or AI assistant.',
+    description: 'Check if your vehicle is E20 compatible using its license plate or our AI assistant.',
     href: '/vin-checker',
   },
   {

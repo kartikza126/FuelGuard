@@ -22,11 +22,11 @@ import { PageHeader } from '@/components/page-header';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AiAssistant } from './ai-assistant';
 
-const VinFormSchema = z.object({
-  vin: z.string().length(17, { message: 'VIN must be exactly 17 characters.' }).regex(/^[A-HJ-NPR-Z0-9]+$/i, { message: 'VIN contains invalid characters.' }),
+const PlateFormSchema = z.object({
+  plateNumber: z.string().min(4, { message: 'License plate must be at least 4 characters.' }).max(13, {message: "License plate cannot be more than 13 characters."}).regex(/^[A-Z]{2}[ -]?[0-9]{1,2}(?:[ -]?[A-Z])?(?:[ -]?[A-Z]*)?[ -]?[0-9]{4}$/i, { message: 'Please enter a valid Indian license plate format.' }),
 });
 
-type VinFormValues = z.infer<typeof VinFormSchema>;
+type PlateFormValues = z.infer<typeof PlateFormSchema>;
 
 type CompatibilityResult = {
   status: 'compatible' | 'incompatible' | 'unknown';
@@ -37,34 +37,36 @@ export default function VinCheckerPage() {
   const [result, setResult] = useState<CompatibilityResult>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  const form = useForm<VinFormValues>({
-    resolver: zodResolver(VinFormSchema),
+  const form = useForm<PlateFormValues>({
+    resolver: zodResolver(PlateFormSchema),
     defaultValues: {
-      vin: '',
+      plateNumber: '',
     },
   });
 
-  function onSubmit(data: VinFormValues) {
+  function onSubmit(data: PlateFormValues) {
     setIsLoading(true);
     setResult(null);
 
+    const plateNumber = data.plateNumber.toUpperCase().replace(/[\s-]/g, '');
+
     // Simulate an API call
     setTimeout(() => {
-      // Mock logic: compatibility based on a character in the VIN
-      if (data.vin.includes('A') || data.vin.includes('B') || data.vin.includes('C')) {
+      // Mock logic: compatibility based on a character in the plate
+      if (plateNumber.includes('A') || plateNumber.includes('B') || plateNumber.includes('C')) {
         setResult({
           status: 'compatible',
-          message: `Vehicle with VIN ${data.vin} is likely compatible with E20 fuel. Please consult your manufacturer's guidelines for confirmation.`,
+          message: `Vehicle with license plate ${data.plateNumber} is likely compatible with E20 fuel. Please consult your manufacturer's guidelines for confirmation.`,
         });
-      } else if (data.vin.includes('X') || data.vin.includes('Y') || data.vin.includes('Z')) {
+      } else if (plateNumber.includes('X') || plateNumber.includes('Y') || plateNumber.includes('Z')) {
         setResult({
           status: 'incompatible',
-          message: `Vehicle with VIN ${data.vin} is likely NOT compatible with E20 fuel. Using E20 may void your warranty.`,
+          message: `Vehicle with license plate ${data.plateNumber} is likely NOT compatible with E20 fuel. Using E20 may void your warranty.`,
         });
       } else {
         setResult({
           status: 'unknown',
-          message: `Compatibility for vehicle with VIN ${data.vin} is unknown. We recommend checking your owner's manual or contacting the manufacturer directly.`,
+          message: `Compatibility for vehicle with license plate ${data.plateNumber} is unknown. We recommend checking your owner's manual or contacting the manufacturer directly.`,
         });
       }
       setIsLoading(false);
@@ -88,21 +90,21 @@ export default function VinCheckerPage() {
     <>
       <PageHeader title="Compatibility Checker" />
       <main className="flex-1 p-4 sm:p-6">
-        <Tabs defaultValue="vin" className="max-w-2xl mx-auto">
+        <Tabs defaultValue="plate" className="max-w-2xl mx-auto">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="vin">
-              <ShieldCheck className="mr-2 h-4 w-4" /> VIN Checker
+            <TabsTrigger value="plate">
+              <ShieldCheck className="mr-2 h-4 w-4" /> Plate Checker
             </TabsTrigger>
             <TabsTrigger value="ai">
               <Sparkles className="mr-2 h-4 w-4" /> AI Assistant
             </TabsTrigger>
           </TabsList>
-          <TabsContent value="vin">
+          <TabsContent value="plate">
             <Card className="bg-card/80 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle>E20 Fuel Compatibility</CardTitle>
                 <CardDescription>
-                  Enter your 17-character Vehicle Identification Number (VIN) to check if your vehicle is likely compatible with E20 fuel.
+                  Enter your vehicle's license plate number to check if your vehicle is likely compatible with E20 fuel.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -110,15 +112,15 @@ export default function VinCheckerPage() {
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                     <FormField
                       control={form.control}
-                      name="vin"
+                      name="plateNumber"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Vehicle Identification Number (VIN)</FormLabel>
+                          <FormLabel>License Plate Number</FormLabel>
                           <FormControl>
-                            <Input placeholder="Enter your VIN" {...field} />
+                            <Input placeholder="e.g., MH 12 AB 1234" {...field} />
                           </FormControl>
                           <FormDescription>
-                            You can find the VIN on your vehicle's registration card, dashboard, or driver-side doorjamb.
+                            Enter the license plate number as it appears on your vehicle.
                           </FormDescription>
                           <FormMessage />
                         </FormItem>
@@ -147,7 +149,7 @@ export default function VinCheckerPage() {
               <CardHeader>
                 <CardTitle>AI Compatibility Assistant</CardTitle>
                 <CardDescription>
-                  Don't have your VIN? Describe your vehicle, and our AI assistant will ask questions to help determine its E20 compatibility.
+                  Don't want to use your plate number? Describe your vehicle, and our AI assistant will ask questions to help determine its E20 compatibility.
                 </CardDescription>
               </CardHeader>
               <CardContent>
