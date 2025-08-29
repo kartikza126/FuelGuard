@@ -1,6 +1,7 @@
 "use client";
 
 import { SidebarTrigger } from '@/components/ui/sidebar';
+import { ThemeToggle } from './theme-toggle';
 
 export function PageHeader({ title }: { title: string }) {
   return (
@@ -9,6 +10,7 @@ export function PageHeader({ title }: { title: string }) {
       <h1 className="flex-1 text-xl font-semibold tracking-tight sm:text-2xl">
         {title}
       </h1>
+      <ThemeToggle />
     </header>
   );
 }

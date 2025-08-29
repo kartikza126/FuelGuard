@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
+import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
   title: {
@@ -19,25 +20,32 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className={cn('font-body antialiased')}>
-        <div className="background-glow"></div>
-        <div className="relative z-10">
-          <SidebarProvider>
-            <div className="flex min-h-screen w-full bg-transparent">
-              <AppSidebar />
-              <div className="flex flex-1 flex-col">
-                {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <div className="background-glow"></div>
+          <div className="relative z-10">
+            <SidebarProvider>
+              <div className="flex min-h-screen w-full bg-transparent">
+                <AppSidebar />
+                <div className="flex flex-1 flex-col">
+                  {children}
+                </div>
               </div>
-            </div>
-          </SidebarProvider>
-        </div>
-        <Toaster />
+            </SidebarProvider>
+          </div>
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );
