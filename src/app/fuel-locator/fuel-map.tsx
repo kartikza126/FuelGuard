@@ -2,16 +2,34 @@
 
 import { APIProvider, Map, Marker } from '@vis.gl/react-google-maps';
 import { AlertTriangle } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 const stations = [
-  { id: 1, lat: 34.0522, lng: -118.2437, name: 'SafeFuel E10 Downtown' },
-  { id: 2, lat: 34.0622, lng: -118.2537, name: 'Classic Gas E10' },
-  { id: 3, lat: 34.0422, lng: -118.2337, name: 'Reliable E10 Station' },
+  { id: 1, lat: 26.8467, lng: 80.9462, name: 'SafeFuel E10 Lucknow' },
+  { id: 2, lat: 26.8567, lng: 80.9562, name: 'Classic Gas E10 Gomti Nagar' },
+  { id: 3, lat: 26.8367, lng: 80.9362, name: 'Reliable E10 Station Aminabad' },
 ];
 
 export default function FuelMap() {
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-  const position = { lat: 34.0522, lng: -118.2437 };
+  const [position, setPosition] = useState({ lat: 26.8467, lng: 80.9462 }); // Default to Lucknow
+
+  useEffect(() => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          setPosition({
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+          });
+        },
+        () => {
+          // Handle location permission denial or error, keep default
+          console.log("Could not get user location, defaulting to Lucknow.");
+        }
+      );
+    }
+  }, []);
 
   if (!apiKey) {
     return (
@@ -29,11 +47,13 @@ export default function FuelMap() {
   return (
     <APIProvider apiKey={apiKey}>
       <Map
-        defaultCenter={position}
+        center={position}
         defaultZoom={12}
         gestureHandling={'greedy'}
         disableDefaultUI={true}
-        mapId="fuelguard_map"
+        mapId="fuelguard_map_dark"
+        mapTypeId='roadmap'
+        style={{width: '100%', height: '100%'}}
       >
         {stations.map(station => (
           <Marker key={station.id} position={{ lat: station.lat, lng: station.lng }} title={station.name} />

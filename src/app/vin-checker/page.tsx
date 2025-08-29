@@ -98,7 +98,7 @@ export default function VinCheckerPage() {
             </TabsTrigger>
           </TabsList>
           <TabsContent value="vin">
-            <Card>
+            <Card className="bg-card/80 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle>E20 Fuel Compatibility</CardTitle>
                 <CardDescription>
@@ -118,13 +118,13 @@ export default function VinCheckerPage() {
                             <Input placeholder="Enter your VIN" {...field} />
                           </FormControl>
                           <FormDescription>
-                            You can find the VIN on your vehicle's dashboard or driver-side doorjamb.
+                            You can find the VIN on your vehicle's registration card, dashboard, or driver-side doorjamb.
                           </FormDescription>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                    <Button type="submit" disabled={isLoading}>
+                    <Button type="submit" disabled={isLoading} className="glowing-btn">
                       {isLoading ? 'Checking...' : 'Check Compatibility'}
                     </Button>
                   </form>
@@ -143,7 +143,7 @@ export default function VinCheckerPage() {
             </Card>
           </TabsContent>
           <TabsContent value="ai">
-            <Card>
+            <Card className="bg-card/80 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle>AI Compatibility Assistant</CardTitle>
                 <CardDescription>

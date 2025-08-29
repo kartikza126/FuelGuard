@@ -50,8 +50,8 @@ const LogFormSchema = z.object({
 type LogFormValues = z.infer<typeof LogFormSchema>;
 
 const initialLogs: ServiceLog[] = [
-    { id: '1', date: new Date(2023, 10, 15), service: 'Oil Change', cost: 89.99, notes: 'Synthetic oil used. Checked fluid levels.'},
-    { id: '2', date: new Date(2024, 1, 20), service: 'Tire Rotation', cost: 45.00, notes: 'Rotated tires and checked pressure.'},
+    { id: '1', date: new Date(2023, 10, 15), service: 'General Service & Oil Change', cost: 2500, notes: 'Synthetic oil used. Checked all fluid levels.'},
+    { id: '2', date: new Date(2024, 1, 20), service: 'Tire Puncture Repair', cost: 200, notes: 'Front left tire repaired.'},
 ];
 
 export default function ServiceLoggerPage() {
@@ -74,7 +74,7 @@ export default function ServiceLoggerPage() {
       <PageHeader title="Service Logger" />
       <main className="flex-1 p-4 sm:p-6 grid gap-4 md:grid-cols-3">
         <div className="md:col-span-1">
-          <Card>
+          <Card className="bg-card/80 backdrop-blur-sm">
             <CardHeader>
               <CardTitle>Add New Service Log</CardTitle>
               <CardDescription>
@@ -132,7 +132,7 @@ export default function ServiceLoggerPage() {
                       <FormItem>
                         <FormLabel>Service Performed</FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g., Oil Change" {...field} />
+                          <Input placeholder="e.g., General Service" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -143,9 +143,9 @@ export default function ServiceLoggerPage() {
                     name="cost"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Cost ($)</FormLabel>
+                        <FormLabel>Cost (₹)</FormLabel>
                         <FormControl>
-                          <Input type="number" placeholder="e.g., 99.99" {...field} />
+                          <Input type="number" placeholder="e.g., 2500" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -168,7 +168,7 @@ export default function ServiceLoggerPage() {
                       </FormItem>
                     )}
                   />
-                  <Button type="submit">
+                  <Button type="submit" className="glowing-btn">
                     <PlusCircle className="mr-2 h-4 w-4" /> Add Log
                   </Button>
                 </form>
@@ -177,7 +177,7 @@ export default function ServiceLoggerPage() {
           </Card>
         </div>
         <div className="md:col-span-2">
-          <Card>
+          <Card className="bg-card/80 backdrop-blur-sm">
             <CardHeader>
               <CardTitle>Service History</CardTitle>
               <CardDescription>
@@ -203,9 +203,9 @@ export default function ServiceLoggerPage() {
                           <TableCell className="font-medium">{log.service}</TableCell>
                           <TableCell className="text-muted-foreground">{log.notes}</TableCell>
                           <TableCell className="text-right">
-                            {log.cost.toLocaleString('en-US', {
+                            {log.cost.toLocaleString('en-IN', {
                               style: 'currency',
-                              currency: 'USD',
+                              currency: 'INR',
                             })}
                           </TableCell>
                         </TableRow>

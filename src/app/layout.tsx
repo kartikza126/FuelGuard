@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     default: 'FuelGuard',
     template: '%s | FuelGuard',
   },
-  description: 'Protect your vehicle from E20 fuel issues.',
+  description: 'Protect your vehicle from E20 fuel issues in India.',
 };
 
 export default function RootLayout({
@@ -26,14 +26,17 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className={cn('font-body antialiased')}>
-        <SidebarProvider>
-          <div className="flex min-h-screen w-full bg-background">
-            <AppSidebar />
-            <div className="flex flex-1 flex-col">
-              {children}
+        <div className="background-glow"></div>
+        <div className="relative z-10">
+          <SidebarProvider>
+            <div className="flex min-h-screen w-full bg-transparent">
+              <AppSidebar />
+              <div className="flex flex-1 flex-col">
+                {children}
+              </div>
             </div>
-          </div>
-        </SidebarProvider>
+          </SidebarProvider>
+        </div>
         <Toaster />
       </body>
     </html>

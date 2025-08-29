@@ -55,15 +55,15 @@ export default function Home() {
     <>
       <PageHeader title="Dashboard" />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
-        <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6">
+        <div className="rounded-lg border bg-card/80 backdrop-blur-sm text-card-foreground shadow-sm p-6">
           <h2 className="text-2xl font-bold tracking-tight">Welcome to FuelGuard</h2>
           <p className="text-muted-foreground mt-2">
-            Your all-in-one tool to navigate the challenges of E20 fuel. Check your vehicle's compatibility, find safe fuel, log services, and protect your warranty.
+            Your all-in-one tool to navigate the challenges of E20 fuel in India. Check your vehicle's compatibility, find safe fuel, log services, and protect your warranty.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
-            <Card key={feature.title} className="flex flex-col">
+            <Card key={feature.title} className="flex flex-col bg-card/80 backdrop-blur-sm">
               <CardHeader className="flex flex-row items-center gap-4">
                 <feature.icon className="h-8 w-8 text-primary" />
                 <div>
@@ -73,7 +73,7 @@ export default function Home() {
               </CardHeader>
               <CardContent className="flex-grow" />
               <div className="p-6 pt-0">
-                <Button asChild className="w-full">
+                <Button asChild className="w-full glowing-btn">
                   <Link href={feature.href}>
                     Go to {feature.title} <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>

@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Sparkles, Bot, User, Loader2, CornerDownLeft } from 'lucide-react';
+import { Bot, User, Loader2, CornerDownLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
@@ -71,14 +71,14 @@ export function AiAssistant() {
 
   return (
     <div className="flex flex-col h-[60vh]">
-      <ScrollArea className="flex-1 p-4 border rounded-t-lg bg-muted/20" ref={scrollAreaRef}>
+      <ScrollArea className="flex-1 p-4 border rounded-t-lg bg-card/50" ref={scrollAreaRef}>
         <div className="space-y-6">
           {messages.length === 0 && (
             <div className="text-center text-muted-foreground p-8">
               <Bot className="mx-auto h-12 w-12 mb-4 text-primary/50" />
               <p className="font-semibold">AI Compatibility Assistant</p>
               <p className="text-sm">Tell me the make, model, and year of your vehicle.</p>
-              <p className="text-xs mt-2">(e.g., "2019 Ford F-150 with a 3.5L engine")</p>
+              <p className="text-xs mt-2">(e.g., "2019 Maruti Suzuki Swift 1.2L")</p>
             </div>
           )}
           {messages.map((message, index) => (
@@ -120,7 +120,7 @@ export function AiAssistant() {
           )}
         </div>
       </ScrollArea>
-      <div className="p-4 border-t border-x rounded-b-lg bg-card">
+      <div className="p-4 border-t border-x rounded-b-lg bg-card/80 backdrop-blur-sm">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="flex items-center gap-2">
             <FormField
@@ -140,7 +140,7 @@ export function AiAssistant() {
                 </FormItem>
               )}
             />
-            <Button type="submit" disabled={isLoading} size="icon">
+            <Button type="submit" disabled={isLoading} size="icon" className="glowing-btn">
               {isLoading ? 
                 <Loader2 className="h-4 w-4 animate-spin" /> : 
                 <CornerDownLeft className="h-4 w-4" />

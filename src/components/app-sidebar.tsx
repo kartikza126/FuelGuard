@@ -9,6 +9,7 @@ import {
   MapPin,
   ShieldCheck,
   Wrench,
+  User,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -16,7 +17,9 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarHeader,
+  SidebarFooter,
 } from '@/components/ui/sidebar';
+import { Button } from './ui/button';
 
 const navItems = [
   { href: '/', icon: Gauge, label: 'Dashboard' },
@@ -52,7 +55,7 @@ export function AppSidebar() {
   return (
     <Sidebar
       collapsible="icon"
-      className="hidden border-r bg-card md:flex"
+      className="hidden border-r bg-card/80 backdrop-blur-sm md:flex"
       variant="sidebar"
     >
       <SidebarHeader>
@@ -88,6 +91,25 @@ export function AppSidebar() {
           </SidebarMenuItem>
         ))}
       </SidebarMenu>
+      
+      <SidebarFooter>
+         <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                tooltip="Login / Register"
+                className="h-10 justify-start glowing-btn"
+              >
+                <Link href="#">
+                  <User className="size-4 shrink-0" />
+                  <span className="group-data-[collapsible=icon]:hidden">
+                    Login / Register
+                  </span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }

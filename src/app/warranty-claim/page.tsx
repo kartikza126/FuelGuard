@@ -58,7 +58,7 @@ export default function WarrantyClaimPage() {
   const form = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: {
-      serviceLogs: `[{"date": "2024-05-15", "service": "Engine diagnostic", "notes": "Customer reports rough idling."}, {"date": "2024-06-01", "service": "Fuel system inspection", "notes": "Found signs of corrosion in fuel lines."}]`,
+      serviceLogs: `[{"date": "2024-05-15", "service": "Engine diagnostic", "notes": "Customer reports rough idling and poor performance."}, {"date": "2024-06-01", "service": "Fuel system inspection", "notes": "Found signs of corrosion in fuel lines. Suspected E20 fuel damage."}]`,
       fuelLogs: `[{"date": "2024-05-10", "fuelType": "E20", "gallons": 10.5}, {"date": "2024-05-25", "fuelType": "E20", "gallons": 11.2}]`,
     },
   });
@@ -69,7 +69,7 @@ export default function WarrantyClaimPage() {
     <>
       <PageHeader title="Warranty Claim Assessment" />
       <main className="flex-1 p-4 sm:p-6 grid gap-6 md:grid-cols-2">
-        <Card>
+        <Card className="bg-card/80 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>Assess Your Claim</CardTitle>
             <CardDescription>
@@ -108,7 +108,7 @@ export default function WarrantyClaimPage() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" disabled={isSubmitting}>
+                <Button type="submit" disabled={isSubmitting} className="glowing-btn">
                   {isSubmitting ? (
                     <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Assessing...</>
                   ) : (
@@ -121,7 +121,7 @@ export default function WarrantyClaimPage() {
         </Card>
         
         <div className="space-y-6">
-          <Card>
+          <Card className="bg-card/80 backdrop-blur-sm">
             <CardHeader>
                 <div className="flex items-center gap-3">
                     <div className="bg-primary/10 p-2 rounded-full">
