@@ -34,16 +34,14 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <div className="background-glow"></div>
-          <div className="relative z-10">
-            <SidebarProvider>
-              <div className="flex min-h-screen w-full bg-transparent">
-                <AppSidebar />
-                <div className="flex flex-1 flex-col">
-                  {children}
-                </div>
+          <SidebarProvider>
+            <div className="flex min-h-screen w-full bg-transparent">
+              <AppSidebar />
+              <div className="flex flex-1 flex-col">
+                {children}
               </div>
-            </SidebarProvider>
-          </div>
+            </div>
+          </SidebarProvider>
           <Toaster />
         </ThemeProvider>
       </body>
