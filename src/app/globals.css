@@ -114,33 +114,4 @@
       repeating-linear-gradient(-45deg, rgba(0, 255, 200, 0.15) 0, rgba(0, 255, 200, 0.15) 1px, transparent 1px, transparent 20px);
   }
 
-  .glowing-btn {
-    @apply relative overflow-hidden;
-  }
-  .glowing-btn::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 300%;
-    height: 300%;
-    background: conic-gradient(
-      transparent,
-      hsl(var(--primary) / 0.5),
-      transparent 30%
-    );
-    transform: translate(-50%, -50%) rotate(0deg);
-    animation: rotate 4s linear infinite;
-    transition: opacity 0.3s ease;
-    opacity: 0;
-  }
-  .glowing-btn:hover::before {
-    opacity: 1;
-  }
-
-  @keyframes rotate {
-    to {
-      transform: translate(-50%, -50%) rotate(360deg);
-    }
-  }
 }

@@ -120,7 +120,7 @@ export default function WarrantyClaimPage() {
               </div>
             </div>
 
-            <Button onClick={handleSubmit} disabled={isPending || (mockServiceLogs.length === 0 && mockFuelLogs.length === 0)} className="glowing-btn w-full">
+            <Button onClick={handleSubmit} disabled={isPending || (mockServiceLogs.length === 0 && mockFuelLogs.length === 0)} className="w-full">
               {isPending ? (
                 <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Assessing...</>
               ) : (

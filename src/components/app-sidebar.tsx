@@ -100,7 +100,7 @@ export function AppSidebar() {
               <SidebarMenuButton
                 asChild
                 tooltip="Login / Register"
-                className="h-10 justify-start glowing-btn"
+                className="h-10 justify-start"
               >
                 <Link href="#">
                   <User className="size-4 shrink-0" />

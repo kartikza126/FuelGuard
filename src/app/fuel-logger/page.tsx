@@ -194,7 +194,7 @@ export default function FuelLoggerPage() {
                       </FormItem>
                     )}
                   />
-                  <Button type="submit" className="glowing-btn">
+                  <Button type="submit">
                     <PlusCircle className="mr-2 h-4 w-4" /> Add Log
                   </Button>
                 </form>

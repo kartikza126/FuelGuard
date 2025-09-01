@@ -32,7 +32,7 @@ export function PlateChecker() {
       <p className="text-muted-foreground max-w-sm mb-6">
         In the meantime, you can use our AI Assistant to determine your vehicle's compatibility.
       </p>
-      <Button onClick={handleAiAssistantClick} className="glowing-btn">
+      <Button onClick={handleAiAssistantClick}>
         <Bot className="mr-2 h-4 w-4" /> Try the AI Assistant
       </Button>
     </div>
@@ -53,7 +53,7 @@ function CarIcon(props: React.SVGProps<SVGSVGElement>) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9L2 12v9c0 .6.4 1 1 1h2" />
+      <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9L2 12v9c0 .6.4 1 1h2" />
       <path d="M7 17h10" />
       <circle cx="7" cy="17" r="2" />
       <circle cx="17" cy="17" r="2" />

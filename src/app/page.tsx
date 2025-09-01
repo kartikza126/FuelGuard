@@ -80,7 +80,7 @@ export default function Home() {
               </CardHeader>
               <CardContent className="flex-grow" />
               <div className="p-6 pt-0">
-                <Button asChild className="w-full glowing-btn">
+                <Button asChild className="w-full">
                   <Link href={feature.href}>
                     Go to {feature.title} <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>

@@ -141,7 +141,7 @@ export function AiAssistant() {
                 </FormItem>
               )}
             />
-            <Button type="submit" disabled={isLoading} size="icon" className="glowing-btn">
+            <Button type="submit" disabled={isLoading} size="icon">
               {isLoading ? 
                 <Loader2 className="h-4 w-4 animate-spin" /> : 
                 <CornerDownLeft className="h-4 w-4" />
