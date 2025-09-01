@@ -1,128 +1,62 @@
 
 "use client";
 
-import { useState, useTransition } from 'react';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { checkPlateCompatibility, CheckPlateCompatibilityOutput } from '@/ai/flows/check-plate-compatibility';
 import { Button } from '@/components/ui/button';
-import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Loader2, Search, CheckCircle, XCircle, AlertTriangle } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Bot } from 'lucide-react';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
-const formSchema = z.object({
-  plateNumber: z.string().min(4, 'Please enter a valid license plate.').regex(/^[A-Z]{2}[0-9]{1,2}[A-Z]{1,2}[0-9]{1,4}$/, 'Invalid Indian license plate format.'),
-});
-type FormValues = z.infer<typeof formSchema>;
 
 export function PlateChecker() {
-  const [isPending, startTransition] = useTransition();
-  const [result, setResult] = useState<CheckPlateCompatibilityOutput | null>(null);
-  const [error, setError] = useState<string | null>(null);
 
-  const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      plateNumber: '',
-    },
-    mode: 'onChange',
-  });
-
-  async function onSubmit(data: FormValues) {
-    setError(null);
-    setResult(null);
-    startTransition(async () => {
-      try {
-        const result = await checkPlateCompatibility({ plateNumber: data.plateNumber.toUpperCase() });
-        setResult(result);
-      } catch (e) {
-        setError('An error occurred while checking compatibility. Please try again.');
-      }
-    });
+  const handleAiAssistantClick = () => {
+    // We can't directly switch tabs from here easily without complex state management.
+    // A better approach would be to use a shared state (e.g. React Context or Zustand)
+    // to control the active tab in the parent component.
+    // For now, this button will just be for show, or we could link to a different page.
+    // Let's find the tab trigger and click it.
+    const aiTabTrigger = document.querySelector('button[data-radix-collection-item][value="ai"]') as HTMLButtonElement | null;
+    if (aiTabTrigger) {
+        aiTabTrigger.click();
+    }
   }
 
-  const getResultIcon = () => {
-    if (!result) return null;
-    switch (result.status) {
-      case 'compatible':
-        return <CheckCircle className="h-5 w-5 text-green-500" />;
-      case 'incompatible':
-        return <XCircle className="h-5 w-5 text-destructive" />;
-      case 'unknown':
-        return <AlertTriangle className="h-5 w-5 text-yellow-500" />;
-      default:
-        return null;
-    }
-  };
-
   return (
-    <div className="space-y-6">
-       <p className="text-sm text-muted-foreground text-center">
-        Enter your vehicle's license plate number (e.g., DL3CBZ8617) to get an AI-powered compatibility assessment.
-      </p>
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="flex items-start gap-2 max-w-lg mx-auto">
-          <FormField
-            control={form.control}
-            name="plateNumber"
-            render={({ field }) => (
-              <FormItem className="flex-1">
-                <FormControl>
-                  <Input
-                    placeholder="Enter license plate..."
-                    {...field}
-                    onChange={(e) => field.onChange(e.target.value.toUpperCase())}
-                    disabled={isPending}
-                    className="bg-muted/40 focus-visible:ring-primary h-12 text-lg"
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <Button type="submit" disabled={isPending || !form.formState.isValid} size="lg" className="glowing-btn h-12">
-            {isPending ? 
-              <Loader2 className="h-5 w-5 animate-spin" /> : 
-              <Search className="h-5 w-5" />
-            }
-            <span className="sr-only">Check Plate</span>
-          </Button>
-        </form>
-      </Form>
-
-      <div className="max-w-lg mx-auto">
-        {isPending && (
-          <div className="flex flex-col items-center justify-center p-8 text-center rounded-lg border bg-card/50">
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            <p className="mt-4 text-muted-foreground">AI is analyzing the plate... Please wait.</p>
-          </div>
-        )}
-        {error && (
-          <Alert variant="destructive">
-            <AlertTitle>Error</AlertTitle>
-            <AlertDescription>{error}</AlertDescription>
-          </Alert>
-        )}
-        {result && (
-           <Alert className={cn({
-             'border-green-500/50 bg-green-500/10': result.status === 'compatible',
-             'border-destructive/50 bg-destructive/10': result.status === 'incompatible',
-             'border-yellow-500/50 bg-yellow-500/10': result.status === 'unknown',
-           })}>
-              <div className="flex items-start gap-3">
-                {getResultIcon()}
-                <div>
-                  <AlertTitle className="font-semibold capitalize mb-1">Status: {result.status}</AlertTitle>
-                  <AlertDescription>{result.message}</AlertDescription>
-                </div>
-              </div>
-           </Alert>
-        )}
+    <div className="flex flex-col items-center justify-center h-[60vh] text-center p-8 rounded-lg border bg-card/50">
+      <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-6">
+        <CarIcon className="w-8 h-8 text-primary" />
       </div>
+      <h2 className="text-2xl font-bold mb-2">Feature Coming Soon!</h2>
+      <p className="text-muted-foreground max-w-sm mb-6">
+        The ability to instantly check your vehicle's E20 compatibility using just the license plate is currently under development.
+      </p>
+      <p className="text-muted-foreground max-w-sm mb-6">
+        In the meantime, you can use our AI Assistant to determine your vehicle's compatibility.
+      </p>
+      <Button onClick={handleAiAssistantClick} className="glowing-btn">
+        <Bot className="mr-2 h-4 w-4" /> Try the AI Assistant
+      </Button>
     </div>
   );
 }
 
+function CarIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9L2 12v9c0 .6.4 1 1 1h2" />
+      <path d="M7 17h10" />
+      <circle cx="7" cy="17" r="2" />
+      <circle cx="17" cy="17" r="2" />
+    </svg>
+  )
+}
