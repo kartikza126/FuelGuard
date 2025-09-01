@@ -38,7 +38,10 @@ export default function RootLayout({
             <div className="flex min-h-screen w-full bg-transparent">
               <AppSidebar />
               <div className="flex flex-1 flex-col">
-                {children}
+                <main className="flex-1">{children}</main>
+                <footer className="p-4 text-center text-xs text-muted-foreground">
+                  Created by Kartik Chaturvedi
+                </footer>
               </div>
             </div>
           </SidebarProvider>

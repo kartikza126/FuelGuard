@@ -34,7 +34,7 @@ export default function KnowledgeCenterPage() {
   return (
     <>
       <PageHeader title="Knowledge Center" />
-      <main className="flex-1 p-4 sm:p-6">
+      <div className="flex-1 p-4 sm:p-6">
         <Card className="max-w-4xl mx-auto bg-card/80 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>Frequently Asked Questions</CardTitle>
@@ -57,7 +57,7 @@ export default function KnowledgeCenterPage() {
             </Accordion>
           </CardContent>
         </Card>
-      </main>
+      </div>
     </>
   );
 }

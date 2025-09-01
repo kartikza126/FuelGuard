@@ -75,7 +75,7 @@ export default function FuelLoggerPage() {
   return (
     <>
       <PageHeader title="Fuel Logger" />
-      <main className="flex-1 p-4 sm:p-6 grid gap-4 md:grid-cols-3">
+      <div className="flex-1 p-4 sm:p-6 grid gap-4 md:grid-cols-3">
         <div className="md:col-span-1">
           <Card className="bg-card/80 backdrop-blur-sm">
             <CardHeader>
@@ -251,7 +251,7 @@ export default function FuelLoggerPage() {
             </CardContent>
           </Card>
         </div>
-      </main>
+      </div>
     </>
   );
 }

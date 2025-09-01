@@ -65,7 +65,7 @@ export default function WarrantyClaimPage() {
   return (
     <>
       <PageHeader title="Warranty Claim Assessment" />
-      <main className="flex-1 p-4 sm:p-6 grid gap-6 md:grid-cols-2">
+      <div className="flex-1 p-4 sm:p-6 grid gap-6 md:grid-cols-2">
         <Card className="bg-card/80 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>Select Logs for Assessment</CardTitle>
@@ -166,7 +166,7 @@ export default function WarrantyClaimPage() {
             </CardContent>
           </Card>
         </div>
-      </main>
+      </div>
     </>
   );
 }

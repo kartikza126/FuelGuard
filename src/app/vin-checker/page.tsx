@@ -12,7 +12,7 @@ export default function CompatibilityPage() {
   return (
     <>
       <PageHeader title="Compatibility Checker" />
-      <main className="flex-1 p-4 sm:p-6 flex-col items-center justify-center">
+      <div className="flex-1 p-4 sm:p-6 flex-col items-center justify-center">
          <Card className="max-w-4xl mx-auto bg-card/80 backdrop-blur-sm">
            <CardHeader>
             <CardTitle>E20 Compatibility Check</CardTitle>
@@ -41,7 +41,7 @@ export default function CompatibilityPage() {
             </Tabs>
           </CardContent>
          </Card>
-      </main>
+      </div>
     </>
   );
 }

@@ -67,7 +67,7 @@ export default function ServiceLoggerPage() {
   return (
     <>
       <PageHeader title="Service Logger" />
-      <main className="flex-1 p-4 sm:p-6 grid gap-4 md:grid-cols-3">
+      <div className="flex-1 p-4 sm:p-6 grid gap-4 md:grid-cols-3">
         <div className="md:col-span-1">
           <Card className="bg-card/80 backdrop-blur-sm">
             <CardHeader>
@@ -218,7 +218,7 @@ export default function ServiceLoggerPage() {
             </CardContent>
           </Card>
         </div>
-      </main>
+      </div>
     </>
   );
 }
